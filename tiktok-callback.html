@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>TikTok sign-in</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html"><img src="logo.png" alt="Obsidian Blueprint logo"></a>
+    <h1>TikTok sign-in</h1>
+  </header>
+  <p>This page finishes connecting reel-studio to the Obsidian Blueprint TikTok account. Copy the code below back into the terminal that asked for it. The code works once and expires in a few minutes; this page doesn't send or store it anywhere.</p>
+  <p id="error" hidden></p>
+  <p><code id="code">(no code in this link)</code></p>
+  <p><button id="copy" type="button" hidden>Copy code</button></p>
+  <footer>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of service</a>
+  </footer>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code');
+  const err = q.get('error');
+  if (err) {
+    const e = document.getElementById('error');
+    e.textContent = 'TikTok returned an error: ' + err + (q.get('error_description') ? ' (' + q.get('error_description') + ')' : '');
+    e.hidden = false;
+  }
+  if (code) {
+    document.getElementById('code').textContent = code + (q.get('state') ? ' ' + q.get('state') : '');
+    const b = document.getElementById('copy');
+    b.hidden = false;
+    b.onclick = () => navigator.clipboard.writeText(document.getElementById('code').textContent).then(() => (b.textContent = 'Copied'));
+  }
+</script>
+</body>
+</html>
